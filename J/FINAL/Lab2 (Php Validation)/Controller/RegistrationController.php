@@ -96,12 +96,13 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         $EmailError = validateEmail($Email);
         $UserNameError = validateUserName($UserName);
         $PasswordError = validatePassword($Password);
-    }
 
-if($NameError == "" && $PhoneError == "" && $EmailError == "" && $UserNameError == "" && $PasswordError == "")
-    {
-        // header("Location: Login.php");
-        // exit();
+       
+        if($NameError == "" && $PhoneError == "" && $EmailError == "" && $UserNameError == "" && $PasswordError == "")
+            {
+                header("Location: Login.php");
+                exit();
+            }
     }
 
 ?>

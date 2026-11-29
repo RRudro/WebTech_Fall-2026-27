@@ -1,3 +1,6 @@
+<?php 
+include "../../Controller/LoginController.php";
+?>
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
@@ -15,7 +18,12 @@
             </span>
 
             <label for="password"> Password </label>
-            <input type="password" id="password" name="password" value="<?php echo $ ?>">
+            <input type="password" id="password" name="password" value="<?php echo $Password ?>">
+            <span class="error">
+                <?php echo $PasswordError ?>
+            </span>
+            
+            <input type="submit" id="submit" value="LogIn">
 
         </form>
     </body>
