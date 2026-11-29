@@ -7,7 +7,7 @@
     </head>
     <body>
         <h1> Registration Form </h1>
-        <form method ="post" action="#">
+        <form method ="post" action="#" target="_blank">
         
         <label for = "Name"> Name </label>
         <input type ="text" id = "name" name="name">
