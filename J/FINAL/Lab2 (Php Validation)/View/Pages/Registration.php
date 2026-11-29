@@ -10,31 +10,30 @@ include "../../Controller/RegistrationController.php";
     </head>
     <body>
         <h1> Registration Form </h1>
-        <form method ="post" action="#">
-        
+        <form method ="post" action="">
+
         <label for = "Name"> Name </label>
-        <input type ="text" id = "name" name="name" value="<?php echo $Name ?>">
-        <span class="error"> <?php  $NameError ?> </span>
+        <input type ="text" id = "Name" name="Name" value="<?php echo $Name ?>">
+        <span class="error"> <?php echo $NameError ?> </span>
 
         <label for = "Phone"> Phone </label>
         <input type = "tel" id="Phone" name ="Phone" value="<?php echo $Phone ?>">
-        <span class="error"> <?php  $PhoneError ?> </span>
+        <span class="error"> <?php echo $PhoneError ?> </span>
 
         <label for="Email"> Email </label>
         <input type ="email" id="Email" name="Email" value="<?php echo $Email ?>">
-        <span class="error"> <?php  $EmailError ?> </span>
-        
+        <span class="error"> <?php echo $EmailError ?> </span>
+
         <label for="username"> Username</label>
         <input type="text" id="username" name="username" value="<?php echo $UserName ?>">
-        <span class="error"> <?php  $UserNameError ?> </span>
+        <span class="error"> <?php echo $UserNameError ?> </span>
 
         <label for="password"> Password </label>
-        <input type="password" id="password" name="password" value="<?php echo $Password ?>">
-        <span class="error"> <?php  $PasswordError ?> </span>
+        <input type="password" id="password" name="password" value="">
+        <span class="error"> <?php echo $PasswordError ?> </span>
 
         <input type="submit" id="submit" value="Register">
 
         </form>
     </body>
 </html>
-

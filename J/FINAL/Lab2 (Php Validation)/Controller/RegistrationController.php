@@ -9,6 +9,7 @@ function validateName($Name)
         {
             return "Name Must be 3-50 letters (Space and dot will be allowed)";
         }
+    return "";
 }
 
 function validatePhone($Phone)
@@ -22,23 +23,85 @@ function validatePhone($Phone)
         {
             return "Enter a Valid Phone Number";
         }
+    return "";
 }
 
+function validateEmail($Email)
+{
+    if($Email == "")
+        {
+            return "Email Is Required";
+        }
+    if(!filter_var($Email, FILTER_VALIDATE_EMAIL))
+        {
+            return "Enter a Valid Email Address";
+        }
+    return "";
+}
+
+function validateUserName($UserName)
+{
+    if($UserName == "")
+        {
+            return "Username Is Required";
+        }
+    if(!preg_match("/^[a-zA-Z0-9_]{4,20}$/", $UserName))
+        {
+            return "Username Must be 4-20 characters (letters, numbers, underscore)";
+        }
+    return "";
+}
+
+function validatePassword($Password)
+{
+    if($Password == "")
+        {
+            return "Password Is Required";
+        }
+    if(strlen($Password) < 8)
+        {
+            return "Password Must be at least 8 characters";
+        }
+    // Requires: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char (Bangladesh@123)
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/",$Password))
+        {
+            return "Please follow the rules";
+        }
+    return "";
+}
 
 
 $Name = "";
 $Phone = "";
-$PhoneError = "";
-$NameError ="";
+$Email = "";
+$UserName = "";
+$Password = "";
 
-if($_SERVER["REQUEST_METHOD"] ?? "" == "POST" )
+$NameError = "";
+$PhoneError = "";
+$EmailError = "";
+$UserNameError = "";
+$PasswordError = "";
+
+if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
-        $Name = trim($POST["Name"] ?? "");
-        $Phone = trim($POST["Phone"] ?? "");
+        $Name = trim($_POST["Name"] ?? "");
+        $Phone = trim($_POST["Phone"] ?? "");
+        $Email = trim($_POST["Email"] ?? "");
+        $UserName = trim($_POST["username"] ?? "");
+        $Password = $_POST["password"] ?? "";
 
         $NameError = validateName($Name);
         $PhoneError = validatePhone($Phone);
+        $EmailError = validateEmail($Email);
+        $UserNameError = validateUserName($UserName);
+        $PasswordError = validatePassword($Password);
     }
 
+if($NameError == "" && $PhoneError == "" && $EmailError == "" && $UserNameError == "" && $PasswordError == "")
+    {
+        // header("Location: Login.php");
+        // exit();
+    }
 
 ?>
