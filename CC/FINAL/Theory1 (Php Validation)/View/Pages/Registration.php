@@ -1,14 +1,11 @@
 <?php
-// require "";
-// require_once "";
-include "../../Controller/RegistrationController.php";
+require_once __DIR__ . "/../../Controller/RegistrationController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <script src=""> </script>
         <title>Registration</title>
         <link rel="stylesheet" href="../Design/Design.css">
     </head>

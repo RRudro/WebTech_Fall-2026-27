@@ -1,6 +1,6 @@
 <?php
 
-function validateName($Name)
+function validateName(string $Name): string
 {
     if($Name == "")
         {
@@ -13,7 +13,7 @@ function validateName($Name)
     return "";
 }
 
-function validatePhone($Phone)
+function validatePhone(string $Phone): string
 {
     if($Phone == "")
         {
@@ -26,7 +26,7 @@ function validatePhone($Phone)
     return "";
 }
 
-function validateEmail($Email)
+function validateEmail(string $Email): string
 {
     if($Email == "")
         {
@@ -39,7 +39,7 @@ function validateEmail($Email)
     return "";
 }
 
-function validateUserName($UserName)
+function validateUserName(string $UserName): string
 {
     if($UserName == "")
         {
@@ -52,7 +52,7 @@ function validateUserName($UserName)
     return "";
 }
 
-function validatePassword($Password)
+function validatePassword(string $Password): string
 {
     if($Password == "")
         {
@@ -96,4 +96,3 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 exit();
             }
     }
-?>

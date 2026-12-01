@@ -1,6 +1,6 @@
 <?php 
 
-function validateUserName($UserName)
+function validateUserName(string $UserName): string
 {
     if($UserName == "")
         {
@@ -13,7 +13,7 @@ function validateUserName($UserName)
     return "";
 }
 
-function validatePassword($Password)
+function validatePassword(string $Password): string
 {
     if($Password == "")
         {
@@ -50,4 +50,3 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 exit();
             }
     }
-?>
