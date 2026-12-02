@@ -1,6 +1,4 @@
 <?php
-// require "";
-// require_once "";
 include "../../Controller/RegistrationController.php";
 ?>
 <!DOCTYPE html>
