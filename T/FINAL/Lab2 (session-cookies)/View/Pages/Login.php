@@ -33,7 +33,7 @@ include "../../Controller/LoginController.php";
 
         </form>
 
-        <p> <?php $Message ?> </p>
+        <p> <?php echo $Message ?> </p>
         <p> Don't Have any account <a href="Registration.php"> Register </a></p>
 
     </body>
