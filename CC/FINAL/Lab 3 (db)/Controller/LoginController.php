@@ -69,6 +69,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
             if($user)
             {
+                session_regenerate_id(true);
                 $_SESSION["loged_in"] = true;
                 $_SESSION["username"] = $UserName;
                 $Message = "Loged In Success";
