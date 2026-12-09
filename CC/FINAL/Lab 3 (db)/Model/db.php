@@ -63,5 +63,3 @@ class Database{
     return null;
    }
 }
-
-?>

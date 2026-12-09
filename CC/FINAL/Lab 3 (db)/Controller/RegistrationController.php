@@ -98,7 +98,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 $db = new Database();
                 if($db->userExist($UserName, $Email))
                     {
-                        $UserNameError = "User Name Already Exist";
+                        $UserNameError = "Username or Email Already Exists";
                     }
                 else if($db->createUser($Name, $Phone, $Email, $UserName, $Password))
                     {

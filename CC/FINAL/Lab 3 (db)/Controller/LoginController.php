@@ -2,6 +2,13 @@
 require_once __DIR__ ."/../Model/db.php";
 session_start();
 
+// already logged in -> go to dashboard
+if(!empty($_SESSION["loged_in"]))
+    {
+        header("Location: Dashboard.php");
+        exit();
+    }
+
 function validateUserName(string $UserName): string
 {
     if($UserName == "")
@@ -84,6 +91,10 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         
                 header("Location: Dashboard.php");
                 exit();
+            }
+            else
+            {
+                $Message = "Invalid Username or Password";
             }
             }
     }

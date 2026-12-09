@@ -18,7 +18,7 @@ require_once __DIR__ . "/../../Controller/LoginController.php";
             </span>
 
             <label for="password"> Password </label>
-            <input type="password" id="password" name="password" value="<?php echo htmlspecialchars($Password); ?>">
+            <input type="password" id="password" name="password">
             <span class="error">
                 <?php echo $PasswordError ?>
             </span>
