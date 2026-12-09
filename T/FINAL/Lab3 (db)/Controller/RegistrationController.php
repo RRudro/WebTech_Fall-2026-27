@@ -102,6 +102,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 else if($db->createuser($Name, $Phone, $Email, $UserName, $Password))
                     {
                           header("Location: Login.php");
+                          exit();
                     }
                 else{
                     $UserNameError = "Registration Failed, try again";

@@ -83,6 +83,12 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                     setcookie("remember_user", "", time() - 86400, "/");
                 }
                 }
+                else
+                {
+                    $Message = "Invalid Username or Password";
+                }
+                header("Location: Dashboard.php");
+                exit();
             }
     }
 ?>
