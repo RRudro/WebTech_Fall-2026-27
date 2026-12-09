@@ -46,6 +46,23 @@ class Database{
         return $success;
     }
 
+    public function loginUser($UserName, $Password)
+    {
+        $sql = "SELECT id, name, username FROM users WHERE username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s",$UserName);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $user = $result->fetch_assoc();
+        $stmt->close();
+        if($user && password_verify($Password, $user["password"]))
+            {
+                return $user;
+            }
+        return null;
+    }
+
+
 }
 
 

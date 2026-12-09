@@ -62,8 +62,15 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
 
         if($UserNameError == "" && $PasswordError == "")
             {
+                $db = new Database();
+                $User = $db->loginUser($UserName, $Password);
+            
+                if($User)
+                {
                 //header("Location: Dashboard.php");
                 //exit();
+
+                session_regenerate_id(true);
                 $_SESSION["loged_in"] = true;
                 $_SESSION["username"] = $UserName;
                 $Message = "Loged In Succcess";
@@ -75,7 +82,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 else{
                     setcookie("remember_user", "", time() - 86400, "/");
                 }
-
+                }
             }
     }
 ?>
