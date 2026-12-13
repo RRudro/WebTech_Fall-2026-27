@@ -50,9 +50,12 @@ if(isset($_COOKIE["remember_user"]))
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
-        
-        $UserName = trim($_POST["username"] ?? "");
-        $Password = $_POST["password"] ?? "";
+        $usernameInput = $_POST["username"] ?? "";
+        $passwordInput = $_POST["password"] ?? "";
+        $UserName = trim((string)$usernameInput);
+        //$Password = (string)$passwordInput;
+
+        $Remember = isset($_POST["remember"]);
         $UserNameError = validateUserName($UserName);
         $PasswordError = validatePassword($Password);
 
@@ -69,7 +72,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 $_SESSION ["loged_in"] = true;
                 $_SESSION["username"] = $UserName;
                 
-                $Message = "Loged In Success";
+                $Message = "Logged In Successfully";
                 
                 if($Remember)
                     {
@@ -80,7 +83,7 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
                 }
                 }
                 else{
-                    echo "Login Not Okay";
+                    $Message = "Login Not Okay";
                 }
             }
     }
