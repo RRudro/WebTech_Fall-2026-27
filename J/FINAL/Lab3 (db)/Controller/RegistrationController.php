@@ -84,6 +84,24 @@ $EmailError = "";
 $UserNameError = "";
 $PasswordError = "";
 
+if(isset($_POST["checkUser"]))
+    {
+        $UserName = trim($_POST["username"] ?? "");
+        $UserNameError = validateUserName($UserName);
+        if($UserNameError=="")
+            {
+                $db = new Database();
+                if($db->userExist($UserName, "")) 
+                    {
+                        $UserNameError = "User Name Already Exist";
+                    }
+            }
+        echo $UserNameError == "" ? "<span class='success'> User Name Available </span>": $UserNameError;
+        exit();
+        
+    }
+
+
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         $Name = trim($_POST["Name"] ?? "");
@@ -103,9 +121,13 @@ if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
         if($NameError == "" && $PhoneError == "" && $EmailError == "" && $UserNameError == "" && $PasswordError == "")
             {
                 $db = new Database();
-                if($db->userExist($UserName, $Email))
+                if($db->userExist($UserName, ""))
                     {
                         $UserNameError = "User Name Already Exist";
+                    }
+                else if($db->userExist("", $Email))
+                    {
+                        $EmailError = "Email Already Exist";
                     }
                 else if($db->createUser($Name,$Phone,$Email,$UserName,$Password))
                     {

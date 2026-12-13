@@ -50,11 +50,8 @@ if(isset($_COOKIE["remember_user"]))
 
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
-        $usernameInput = $_POST["username"] ?? "";
-        $passwordInput = $_POST["password"] ?? "";
-        $UserName = trim((string)$usernameInput);
-        //$Password = (string)$passwordInput;
-
+        $UserName = trim($_POST["username"] ?? "");
+        $Password = $_POST["password"] ?? "";
         $Remember = isset($_POST["remember"]);
         $UserNameError = validateUserName($UserName);
         $PasswordError = validatePassword($Password);

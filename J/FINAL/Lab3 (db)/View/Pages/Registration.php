@@ -25,8 +25,8 @@ include "../../Controller/RegistrationController.php";
         <span class="error"> <?php echo $EmailError ?> </span>
 
         <label for="username"> Username</label>
-        <input type="text" id="username" name="username" value="<?php echo $UserName ?>">
-        <span class="error"> <?php echo $UserNameError ?> </span>
+        <input type="text" id="username" name="username" value="<?php echo $UserName ?>" oninput="CheckUser()">
+        <span id="userresponse" class="error"> <?php echo $UserNameError ?> </span>
 
         <label for="password"> Password </label>
         <input type="password" id="password" name="password" value="">
@@ -37,6 +37,6 @@ include "../../Controller/RegistrationController.php";
         </form>
 
         <p> If You Have already Register <a href="Login.php">Log In</a></p>
-
+        <script src="../JS/CheckUser.js"> </script>
     </body>
 </html>
