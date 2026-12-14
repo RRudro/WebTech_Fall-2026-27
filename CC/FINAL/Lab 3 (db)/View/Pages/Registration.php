@@ -31,9 +31,9 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
                 <?php echo $EmailError; ?>
             </span>
 
-            <label for="Username">Username</label>
-            <input type="text" id="Username" name="username" value="<?php echo htmlspecialchars($UserName); ?>">
-            <span class="error">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($UserName); ?>" oninput="checkUser()">
+            <span id="userresponse" class="error">
                 <?php echo $UserNameError; ?>
             </span>
 
@@ -48,7 +48,6 @@ require_once __DIR__ . "/../../Controller/RegistrationController.php";
 
         <p> Already have an account <a href="Login.php"> Login </a></p>
 
-
-
+        
     </body>
 </html>
