@@ -52,3 +52,7 @@ input{
     min-height: 18px;
     margin-bottom: 10px;
 }
+
+.success{
+    color: green;
+}

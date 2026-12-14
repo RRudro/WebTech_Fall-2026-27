@@ -75,7 +75,6 @@ function validatePassword($Password)
 $Name = $Password = $Email = $UserName = $Phone = "";
 $NameError = $PhoneError = $EmailError = $UserNameError = $PasswordError = "";
 
-
 if(($_SERVER["REQUEST_METHOD"] ?? "") == "POST")
     {
         $Name = trim($_POST["Name"] ?? "");

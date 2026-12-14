@@ -6,7 +6,6 @@ include "../../Controller/RegistrationController.php";
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <script src=""> </script>
         <title>Registration</title>
         <link rel="stylesheet" href="../Design/Design.css">
     </head>
@@ -32,9 +31,9 @@ include "../../Controller/RegistrationController.php";
                 <?php echo $EmailError; ?>
             </span>
 
-            <label for="Username">Username</label>
-            <input type="text" id="Username" name="username" value="<?php echo htmlspecialchars($UserName); ?>">
-            <span class="error">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($UserName); ?>" oninput="CheckUser()">
+            <span id="userresponse" class="error">
                 <?php echo $UserNameError; ?>
             </span>
 
@@ -50,7 +49,5 @@ include "../../Controller/RegistrationController.php";
         <p> 
             Aready have an account <a href="Login.php"> Login </a>
         </p>
-
-
     </body>
 </html>
