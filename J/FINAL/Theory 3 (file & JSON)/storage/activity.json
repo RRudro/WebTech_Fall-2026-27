@@ -1,0 +1,14 @@
+[
+    {
+        "event": "user_registered",
+        "username": "Rudro1",
+        "attachment_path": null,
+        "timestamp": "2026-12-15T08:31:17+01:00"
+    },
+    {
+        "event": "user_registered",
+        "username": "Rudro1",
+        "attachment_path": "storage/uploads/4a7668754e66c8c3eadcdfa428aaca9f.pdf",
+        "timestamp": "2026-12-15T08:46:51+01:00"
+    }
+]
