@@ -1,5 +1,5 @@
 <?php
-include "../../Controller/RegistrationController.php";
+include __DIR__ . "/../../Controller/RegistrationController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
@@ -32,7 +32,7 @@ include "../../Controller/RegistrationController.php";
             </span>
 
             <label for="username">Username</label>
-            <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($UserName); ?>" oninput="CheckUser()">
+            <input type="text" id="username" name="username" value="<?php echo htmlspecialchars($UserName); ?>">
             <span id="userresponse" class="error">
                 <?php echo $UserNameError; ?>
             </span>

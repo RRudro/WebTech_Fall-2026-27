@@ -1,5 +1,5 @@
 <?php 
-include "../../Controller/LoginController.php";
+include __DIR__ . "/../../Controller/LoginController.php";
 ?>
 <!DOCTYPE html>
 <html lang="en-US">
@@ -24,8 +24,8 @@ include "../../Controller/LoginController.php";
             </span>
 
             <p>
-                <input type="checkbox"" name="remember" id="remember"
-                <?php if($Remember) echo "Checked"?>> Rememember Me
+                <input type="checkbox" name="remember" id="remember"
+                <?php if($Remember) echo "Checked"?>> Remember Me
             </p>
 
             

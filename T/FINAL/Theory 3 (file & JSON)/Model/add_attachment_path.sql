@@ -1,0 +1,3 @@
+-- Add the nullable column used to store uploaded file locations.
+-- Run once on the section_t database (phpMyAdmin > SQL).
+ALTER TABLE users ADD attachment_path VARCHAR(255) NULL;
